@@ -181,18 +181,18 @@ function LegacyDashboardHome() {
       {!loading && (
         <>
           {/* Metrics */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12, marginBottom: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: 12, marginBottom: 24 }}>
             <MetricCard icon={DollarSign} label="Revenue Received" value={`$${revenueReceived.toLocaleString()}`} sub={`${invoices.length} invoice${invoices.length !== 1 ? 's' : ''} total`} onClick={() => navigate('/dashboard/invoices')} />
             <MetricCard icon={Receipt} label="Invoices Outstanding" value={`$${invoicesOutstanding.toLocaleString()}`} sub="Unpaid" onClick={() => navigate('/dashboard/invoices')} />
             <MetricCard icon={HandCoins} label="Commissions Owed" value={`$${commissionsOwed.toLocaleString()}`} sub="Pending payout" onClick={() => navigate('/dashboard/referrals')} />
             <MetricCard icon={Target} label="Active Leads" value={activeLeads.length} sub={`${leads.length} total`} onClick={() => navigate('/dashboard/growth')} />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12, marginBottom: 48 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: 12, marginBottom: 48 }}>
             <MetricCard icon={ClipboardCheck} label="Intake Submissions" value={intakes.length} sub="Total received" onClick={() => navigate('/dashboard/intelligence')} />
             <MetricCard icon={FileText} label="Open Tasks" value={openTasks.length} sub={`${tasks.length} total`} onClick={() => navigate('/dashboard/execution')} />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 20, marginBottom: 32 }} className="grid-dashboard">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: 20, marginBottom: 32 }} className="grid-dashboard">
 
             {/* Pipeline */}
             <div style={{ background: 'rgba(255,255,255,0.025)', borderRadius: 14, padding: '32px 32px' }}>
