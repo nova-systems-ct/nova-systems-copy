@@ -309,16 +309,16 @@ export default function Onboard() {
 function Step1({ form, set, t }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
         <Field label={t.fullName}><input value={form.full_name} onChange={set("full_name")} style={inp} /></Field>
         <Field label={t.businessName}><input value={form.business_name} onChange={set("business_name")} style={inp} /></Field>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
         <Field label={t.phone}><input value={form.phone} onChange={set("phone")} style={inp} /></Field>
         <Field label={t.email}><input type="email" value={form.email} onChange={set("email")} style={inp} /></Field>
       </div>
       <Field label={t.businessAddress}><input value={form.business_address} onChange={set("business_address")} style={inp} /></Field>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
         <Field label={t.businessType}>
           <select value={form.business_type} onChange={set("business_type")} style={{ ...inp, appearance: "none", cursor: "pointer" }}>
             <option value="" style={{ background: "#111" }}>—</option>
@@ -342,7 +342,7 @@ function Step2({ form, setForm, toggleArr, t }) {
   return (
     <div>
       <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 20 }}>{t.choosePlan}</h2>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 32 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14, marginBottom: 32 }}>
         {TIERS.map((tier) => {
           const selected = form.tier_id === tier.id;
           return (
@@ -413,11 +413,11 @@ function Step3({ form, setForm, toggleArr, set, t }) {
           {STYLE_OPTIONS.map((s) => <option key={s} value={s} style={{ background: "#111" }}>{s}</option>)}
         </select>
       </Field>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
         <Field label={t.brandColors}><input value={form.brand_colors} onChange={set("brand_colors")} style={inp} placeholder="Gold, black, navy…" /></Field>
         <Field label={t.referenceSites}><input value={form.reference_sites} onChange={set("reference_sites")} style={inp} placeholder="https://…" /></Field>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
         <Field label={t.logoUpload}>
           <input type="file" accept="image/*" onChange={handleLogo} style={inp} />
         </Field>
@@ -448,7 +448,7 @@ function Step4({ form, setForm, toggleArr, set, t }) {
         </div>
       </div>
       {form.platforms.map((p) => (
-        <div key={p} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+        <div key={p} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
           <Field label={`${p} ${t.handles}`}>
             <input value={form.handles[p] || ""} onChange={(e) => setForm((f) => ({ ...f, handles: { ...f.handles, [p]: e.target.value } }))} style={inp} placeholder="@handle" />
           </Field>
@@ -489,7 +489,7 @@ function Step5({ form, toggleArr, set, t }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)" }}>{t.googleBusiness}</p>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
         <input value={form.google_business_email} onChange={set("google_business_email")} style={inp} placeholder="Email" />
         <div style={{ position: "relative" }}>
           <input type={showPw ? "text" : "password"} value={form.google_business_password} onChange={set("google_business_password")} style={{ ...inp, paddingRight: 40 }} placeholder="Password" />
