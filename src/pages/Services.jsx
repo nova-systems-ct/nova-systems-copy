@@ -1,4 +1,5 @@
 import {Link} from 'react-router-dom';
+import {brain} from '@/components/home/novaArtwork';
 import Footer from '@/components/Footer';
 import {NovaHomeNavigation} from '@/components/home/HeroSection';
 import { useSEO } from '@/hooks/useSEO';
@@ -12,8 +13,7 @@ import './Services.css';
 export default function Services() {
   useSEO({ title: 'Services — Nova Systems', description: 'What Nova handles for your business: customer care, scheduling, sales support, marketing, daily operations, administration, finance support and business improvement.' });
   return <div className="nova-home nova-services-page"><NovaHomeNavigation/><main>
-    <header className="nova-services-hero"><p className="nova-kicker">SERVICES</p><h1>The work behind your business.<br /><em>Handled.</em></h1><p>From answering customers and organizing appointments to following up, producing marketing and keeping your team on track, Nova helps take care of the work behind your business.</p>
-      <nav className="nova-services-index" aria-label="Services on this page">{SERVICE_CATALOG.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</nav></header>
+    <header><div className="nova-product"><div><p className="nova-kicker">NOVA SYSTEMS / PRODUCT</p><h1>One brain.<br/>Every part working together.</h1><p>Explore how Nova connects customer care, scheduling and follow-up across your business.</p></div><img src={brain} alt="Layered view of Nova’s software architecture"/></div><nav className="nova-services-index" aria-label="Services on this page">{SERVICE_CATALOG.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</nav></header>
     <div className="nova-services-list">{SERVICE_CATALOG.map((s, i) => <section className="nova-service-detail" id={s.key} key={s.key} aria-labelledby={`${s.key}-title`}>
       <div className="nova-service-detail-head"><p className="nova-kicker">{String(i + 1).padStart(2, '0')}</p><h2 id={`${s.key}-title`}>{s.name}</h2><p className="nova-service-summary">{s.summary}</p>
         <p className={`nova-availability is-${s.availability}`}>{AVAILABILITY[s.availability]}</p>{s.availabilityNote && <p className="nova-availability-note">{s.availabilityNote}</p>}

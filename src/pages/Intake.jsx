@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import { ArrowLeft, ArrowRight, Download, Check } from "lucide-react";
-import novaLogo from "@/assets/nova logo.png";
+import {mark as novaLogo} from "@/components/home/novaArtwork";
 import { useSEO } from "@/hooks/useSEO";
 import { generateIntakeSummaryPDF } from "@/utils/generatePdf";
 
