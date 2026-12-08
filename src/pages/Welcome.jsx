@@ -1,3 +1,4 @@
+import {mark} from '@/components/home/novaArtwork';
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
@@ -230,7 +231,7 @@ export default function Welcome() {
       <div className="px-6 pt-16 pb-14" style={{ maxWidth: 560, margin: "0 auto" }}>
         <div className="text-center mb-10">
           <p style={{ color: GOLD, fontSize: 11, fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: 10 }}>Get Started</p>
-          <h1 style={{ fontSize: 30, fontWeight: 900, color: "#fff" }}>Tell Us About Your Business</h1>
+          <img src={mark} alt="Nova Systems" width="38" height="44" style={{marginBottom:20,objectFit:"contain"}}/><h1 style={{ fontSize: "clamp(1.9rem,5vw,3.1rem)", fontWeight: 900, color: "#fff" }}>Tell Us About Your Business</h1>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
